@@ -17,7 +17,7 @@ useEffect(() => {
     return;
   }
 
-  fetch(`http://localhost:5000/api/reports/${reportId}`)
+  fetch(`https://llm-cost-optimizer-api-dqdx.onrender.com/api/reports/${reportId}`)
     .then(async (response) => {
       const result = await response.json();
 

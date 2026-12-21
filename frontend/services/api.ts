@@ -1,6 +1,8 @@
+
 import type { WorkloadItem } from "../src/types";
 
-const API_URL = "http://localhost:5000";
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://llm-cost-optimizer-api-dqdx.onrender.com";
 
 export const checkBackend = async () => {
   try {
@@ -10,9 +12,7 @@ export const checkBackend = async () => {
       throw new Error("Backend request failed");
     }
 
-    const data = await response.json();
-
-    return data;
+    return await response.json();
   } catch (error) {
     console.error("Backend connection error:", error);
     throw error;
@@ -20,16 +20,13 @@ export const checkBackend = async () => {
 };
 
 export async function optimizeCost(workloads: WorkloadItem[]) {
-  const response = await fetch(
-    "http://localhost:5000/api/optimize",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ workloads }),
-    }
-  );
+  const response = await fetch(`${API_URL}/api/optimize`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ workloads }),
+  });
 
   const data = await response.json();
 
@@ -40,26 +37,19 @@ export async function optimizeCost(workloads: WorkloadItem[]) {
   return data;
 }
 
-export async function parseWorkloadDescription(
-  description: string
-) {
-  const response = await fetch(
-    "http://localhost:5000/api/ai-intake",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ description }),
-    }
-  );
+export async function parseWorkloadDescription(description: string) {
+  const response = await fetch(`${API_URL}/api/ai-intake`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ description }),
+  });
 
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(
-      data.message || "AI intake failed"
-    );
+    throw new Error(data.message || "AI intake failed");
   }
 
   return data;

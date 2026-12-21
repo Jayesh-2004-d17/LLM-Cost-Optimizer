@@ -135,7 +135,7 @@ export default function Results() {
     useEffect(() => {
   if (!optimizationResult) return;
 
-  fetch('http://localhost:5000/api/reports', {
+  fetch('https://llm-cost-optimizer-api-dqdx.onrender.com/api/reports', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
