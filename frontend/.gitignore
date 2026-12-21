@@ -1,0 +1,10 @@
+
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+backend/data/leads.json
+backend/data/reports.json
+*.log
+.DS_Store

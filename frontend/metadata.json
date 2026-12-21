@@ -1,0 +1,6 @@
+{
+  "name": "LLM Cost Optimizer",
+  "description": "Analyze Large Language Model API usage, compare model tiers, and explore potential monthly cost savings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
